@@ -1,0 +1,296 @@
+- slug: tech-jobs
+  name: Tech Jobs & Compensation Benchmark
+  category: Technology & Careers
+  description: >-
+    20 core and specialized Tier-1 technology career tracks covering responsibilities,
+    US base and total compensation bands, skills, education, and interview loops.
+  records: "20 roles"
+  formats:
+    - JSON
+    - CSV
+    - Markdown
+  endpoints:
+    json: "https://brandondatasets.github.io/tech-jobs/data/jobs.json"
+    csv: "https://brandondatasets.github.io/tech-jobs/data/jobs.csv"
+  has_interactive_site: true
+  featured: true
+
+- slug: nofly-datasets
+  name: No-Fly Zones & Airspace Restrictions
+  category: Aviation & Aerospace
+  description: >-
+    Structured geographic boundaries and restriction metadata for restricted airspace,
+    aerodrome buffer zones, and UAV no-fly corridors.
+  records: "Multi-region"
+  formats:
+    - GeoJSON
+    - JSON
+    - CSV
+  endpoints:
+    json: "https://raw.githubusercontent.com/brandondatasets/nofly-datasets/main/data/nofly.geojson"
+    csv: "https://raw.githubusercontent.com/brandondatasets/nofly-datasets/main/data/nofly.csv"
+  has_interactive_site: false
+  featured: true
+
+- slug: airports
+  name: Global Airports Reference
+  category: Aviation & Aerospace
+  description: >-
+    Global airport directory indexed by IATA and ICAO codes, elevation, coordinates,
+    municipality, ISO country code, and timezones.
+  records: "9,000+ airports"
+  formats:
+    - JSON
+    - CSV
+    - GeoJSON
+    - XLSX
+  endpoints:
+    json: "https://raw.githubusercontent.com/brandondatasets/airports/main/data/airports.json"
+    csv: "https://raw.githubusercontent.com/brandondatasets/airports/main/data/airports.csv"
+  has_interactive_site: false
+  featured: true
+
+- slug: airlines
+  name: Commercial Airlines Registry
+  category: Aviation & Aerospace
+  description: >-
+    Active and historical commercial air carriers with IATA two-letter codes,
+    ICAO three-letter designators, callsigns, and country of registration.
+  records: "6,000+ carriers"
+  formats:
+    - JSON
+    - CSV
+    - XLSX
+  endpoints:
+    json: "https://raw.githubusercontent.com/brandondatasets/airlines/main/data/airlines.json"
+    csv: "https://raw.githubusercontent.com/brandondatasets/airlines/main/data/airlines.csv"
+  has_interactive_site: false
+  featured: false
+
+- slug: commercial-aircrafts
+  name: Commercial Aircraft Specifications
+  category: Aviation & Aerospace
+  description: >-
+    Commercial airliner and regional transport models with ICAO type designators,
+    manufacturers, wake turbulence categories, engine counts, and range metrics.
+  records: "250+ types"
+  formats:
+    - JSON
+    - CSV
+    - XLSX
+  endpoints:
+    json: "https://raw.githubusercontent.com/brandondatasets/commercial-aircrafts/main/data/aircrafts.json"
+    csv: "https://raw.githubusercontent.com/brandondatasets/commercial-aircrafts/main/data/aircrafts.csv"
+  has_interactive_site: false
+  featured: false
+
+- slug: train-stations
+  name: Major Railway & Train Stations
+  category: Geography & Transit
+  description: >-
+    Intercity rail terminals and commuter hubs with station codes, geographic
+    coordinates, operator networks, and country mappings.
+  records: "1,500+ stations"
+  formats:
+    - GeoJSON
+    - JSON
+    - CSV
+    - XLSX
+  endpoints:
+    json: "https://raw.githubusercontent.com/brandondatasets/train-stations/main/data/train-stations.json"
+    csv: "https://raw.githubusercontent.com/brandondatasets/train-stations/main/data/train-stations.csv"
+  has_interactive_site: false
+  featured: true
+
+- slug: countries
+  name: Sovereign Countries & ISO Territories
+  category: Geography & Transit
+  description: >-
+    ISO 3166-1 alpha-2, alpha-3, and numeric codes paired with capitals, regions,
+    subregions, calling codes, and official languages.
+  records: "249 territories"
+  formats:
+    - JSON
+    - CSV
+    - GeoJSON
+    - XLSX
+  endpoints:
+    json: "https://raw.githubusercontent.com/brandondatasets/countries/main/data/countries.json"
+    csv: "https://raw.githubusercontent.com/brandondatasets/countries/main/data/countries.csv"
+  has_interactive_site: false
+  featured: false
+
+- slug: cities-canada
+  name: Canadian Municipalities & Cities
+  category: Geography & Transit
+  description: >-
+    Canadian cities, towns, and census subdivisions with province/territory codes,
+    latitude/longitude coordinates, and population classifications.
+  records: "1,000+ municipalities"
+  formats:
+    - JSON
+    - CSV
+    - GeoJSON
+    - XLSX
+  endpoints:
+    json: "https://raw.githubusercontent.com/brandondatasets/cities-canada/main/data/cities-canada.json"
+    csv: "https://raw.githubusercontent.com/brandondatasets/cities-canada/main/data/cities-canada.csv"
+  has_interactive_site: false
+  featured: false
+
+- slug: unesco-world-heritage-sites
+  name: UNESCO World Heritage Sites
+  category: Geography & Transit
+  description: >-
+    Cultural, natural, and mixed UNESCO World Heritage properties with inscription
+    years, coordinates, state parties, and criteria classifications.
+  records: "1,199 sites"
+  formats:
+    - GeoJSON
+    - JSON
+    - CSV
+    - XLSX
+  endpoints:
+    json: "https://raw.githubusercontent.com/brandondatasets/unesco-world-heritage-sites/main/data/unesco-sites.json"
+    csv: "https://raw.githubusercontent.com/brandondatasets/unesco-world-heritage-sites/main/data/unesco-sites.csv"
+  has_interactive_site: false
+  featured: false
+
+- slug: currencies
+  name: ISO 4217 World Currencies
+  category: Finance & Reference
+  description: >-
+    Active ISO 4217 currency codes, numeric identifiers, minor unit decimals,
+    currency symbols, and issuing jurisdictions.
+  records: "180+ currencies"
+  formats:
+    - JSON
+    - CSV
+    - XLSX
+    - TXT
+  endpoints:
+    json: "https://raw.githubusercontent.com/brandondatasets/currencies/main/data/currencies.json"
+    csv: "https://raw.githubusercontent.com/brandondatasets/currencies/main/data/currencies.csv"
+  has_interactive_site: false
+  featured: true
+
+- slug: http-status-codes
+  name: HTTP Status Codes & RFC Semantics
+  category: Web & Developer Tooling
+  description: >-
+    Standardized IANA and RFC HTTP response status codes (1xx–5xx) with reason
+    phrases, cacheability flags, and specification references.
+  records: "63 status codes"
+  formats:
+    - JSON
+    - CSV
+    - XLSX
+    - TXT
+  endpoints:
+    json: "https://raw.githubusercontent.com/brandondatasets/http-status-codes/main/data/http-status-codes.json"
+    csv: "https://raw.githubusercontent.com/brandondatasets/http-status-codes/main/data/http-status-codes.csv"
+  has_interactive_site: false
+  featured: true
+
+- slug: software-licenses
+  name: SPDX Open-Source Software Licenses
+  category: Web & Developer Tooling
+  description: >-
+    Curated SPDX license identifiers, OSI approval status, FSF libre flags,
+    copyleft vs. permissive classifications, and canonical text URLs.
+  records: "100+ licenses"
+  formats:
+    - JSON
+    - CSV
+    - XLSX
+  endpoints:
+    json: "https://raw.githubusercontent.com/brandondatasets/software-licenses/main/data/software-licenses.json"
+    csv: "https://raw.githubusercontent.com/brandondatasets/software-licenses/main/data/software-licenses.csv"
+  has_interactive_site: false
+  featured: false
+
+- slug: disposable-email-domains
+  name: Disposable & Burner Email Domains
+  category: Web & Developer Tooling
+  description: >-
+    Normalized blocklist of temporary, throwaway, and burner email provider domains
+    for signup validation and anti-abuse pipelines.
+  records: "3,500+ domains"
+  formats:
+    - TXT
+    - JSON
+    - CSV
+  endpoints:
+    json: "https://raw.githubusercontent.com/brandondatasets/disposable-email-domains/main/data/disposable-email-domains.json"
+    csv: "https://raw.githubusercontent.com/brandondatasets/disposable-email-domains/main/data/disposable-email-domains.csv"
+  has_interactive_site: false
+  featured: false
+
+- slug: user-agents
+  name: Browser & Crawler User-Agent Strings
+  category: Web & Developer Tooling
+  description: >-
+    Structured collection of modern desktop, mobile, search engine crawler, and AI
+    bot User-Agent strings with parsed engine and OS metadata.
+  records: "500+ strings"
+  formats:
+    - JSON
+    - CSV
+    - TXT
+  endpoints:
+    json: "https://raw.githubusercontent.com/brandondatasets/user-agents/main/data/user-agents.json"
+    csv: "https://raw.githubusercontent.com/brandondatasets/user-agents/main/data/user-agents.csv"
+  has_interactive_site: false
+  featured: false
+
+- slug: programming-languages
+  name: Programming Languages Taxonomy
+  category: Web & Developer Tooling
+  description: >-
+    Programming, systems, query, and markup languages with primary paradigms,
+    typing disciplines, file extensions, and initial release years.
+  records: "150+ languages"
+  formats:
+    - JSON
+    - CSV
+    - XLSX
+  endpoints:
+    json: "https://raw.githubusercontent.com/brandondatasets/programming-languages/main/data/programming-languages.json"
+    csv: "https://raw.githubusercontent.com/brandondatasets/programming-languages/main/data/programming-languages.csv"
+  has_interactive_site: false
+  featured: false
+
+- slug: stop-words
+  name: Multilingual NLP Stop Words
+  category: Natural Language & Reference
+  description: >-
+    Curated stop-word corpora across major languages formatted for search indexing,
+    token filtering, and lightweight NLP pipelines.
+  records: "25+ languages"
+  formats:
+    - JSON
+    - TXT
+    - CSV
+  endpoints:
+    json: "https://raw.githubusercontent.com/brandondatasets/stop-words/main/data/stop-words.json"
+    csv: "https://raw.githubusercontent.com/brandondatasets/stop-words/main/data/stop-words.csv"
+  has_interactive_site: false
+  featured: false
+
+- slug: pet-breeds
+  name: Standardized Companion Pet Breeds
+  category: Natural Language & Reference
+  description: >-
+    Recognized dog and cat breed registries with size groups, temperament traits,
+    coat types, and autocomplete-ready typeahead exports.
+  records: "400+ breeds"
+  formats:
+    - JSON
+    - CSV
+    - XLSX
+    - TXT
+  endpoints:
+    json: "https://raw.githubusercontent.com/brandondatasets/pet-breeds/main/data/pet-breeds.json"
+    csv: "https://raw.githubusercontent.com/brandondatasets/pet-breeds/main/data/pet-breeds.csv"
+  has_interactive_site: false
+  featured: false

@@ -1,0 +1,27 @@
+title: Brandon Datasets
+description: >-
+  Open, structured, CC0-1.0 public domain reference datasets across aviation,
+  geography, technology careers, software engineering, and web infrastructure.
+url: "https://brandondatasets.github.io"
+baseurl: ""
+
+markdown: kramdown
+permalink: pretty
+
+# Repository & Organization Metadata
+github_org: brandondatasets
+github_url: https://github.com/brandondatasets
+author:
+  name: Brandon Himpfen
+  url: https://brandonhimpfen.com
+license:
+  name: CC0 1.0 Universal
+  url: https://creativecommons.org/publicdomain/zero/1.0/
+
+# Exclude build/dev artifacts from Jekyll output
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+  - .github

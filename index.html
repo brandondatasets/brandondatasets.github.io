@@ -1,0 +1,324 @@
+---
+layout: default
+title: Open Reference Data Catalog
+description: Standardized, public-domain datasets in JSON, CSV, GeoJSON, XLSX, and plain text across aviation, geography, technology careers, and web infrastructure.
+---
+
+<!-- Hero Banner -->
+<section class="hero">
+  <div class="hero-grid-pattern" aria-hidden="true"></div>
+  <div class="container hero-layout">
+    <div class="hero-content">
+      <div class="eyebrow-row">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="eyebrow-text">OPEN DATA PORTAL &middot; CC0-1.0 PUBLIC DOMAIN</span>
+      </div>
+      <h1>Structured Reference Datasets for Developers &amp; Analysts</h1>
+      <p class="hero-subtitle">
+        Clean, version-controlled reference tables across aviation, global geography, technology compensation, and web infrastructure—distributed in JSON, CSV, GeoJSON, and Excel formats with zero attribution barriers.
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="#catalog" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+          <span>Browse {{ site.data.datasets | size }} Datasets</span>
+        </a>
+        <a href="{{ '/tech-jobs/' | relative_url }}" class="btn btn-secondary">
+          <span>Tech Jobs Explorer</span>
+          <span class="btn-meta">Live App</span>
+        </a>
+        <a href="{{ site.github_url }}" class="btn btn-ghost" target="_blank" rel="noopener">
+          <span>github.com/brandondatasets</span>
+        </a>
+      </div>
+    </div>
+
+    <aside class="kpi-panel" aria-label="Catalog metrics">
+      <div class="kpi-item">
+        <div class="kpi-header">
+          <span class="kpi-label">Repositories</span>
+          <span class="kpi-tag">Active</span>
+        </div>
+        <div class="kpi-value">{{ site.data.datasets | size }}</div>
+        <div class="kpi-foot">Curated open-source datasets</div>
+      </div>
+
+      <div class="kpi-item">
+        <div class="kpi-header">
+          <span class="kpi-label">Export Formats</span>
+          <span class="kpi-tag">Multi-Modal</span>
+        </div>
+        <div class="kpi-value mono">5</div>
+        <div class="kpi-foot">JSON, CSV, GeoJSON, XLSX, TXT</div>
+      </div>
+
+      <div class="kpi-item">
+        <div class="kpi-header">
+          <span class="kpi-label">Data License</span>
+          <span class="kpi-tag">Permissive</span>
+        </div>
+        <div class="kpi-value mono">CC0-1.0</div>
+        <div class="kpi-foot">Commercial &amp; research ready</div>
+      </div>
+
+      <div class="kpi-item">
+        <div class="kpi-header">
+          <span class="kpi-label">Encoding &amp; Style</span>
+          <span class="kpi-tag">Standard</span>
+        </div>
+        <div class="kpi-value mono">UTF-8</div>
+        <div class="kpi-foot">Deterministic snake_case schemas</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<main id="main-content" class="container">
+  <!-- Domain Category Overview -->
+  <section class="section-block" aria-labelledby="domains-heading">
+    <div class="section-top">
+      <div>
+        <span class="section-kicker">TAXONOMY</span>
+        <h2 id="domains-heading">Reference Domains</h2>
+      </div>
+      <p class="section-note">Select a domain tile to filter the dataset directory below.</p>
+    </div>
+
+    {% assign categories = site.data.datasets | map: "category" | uniq %}
+    <div class="domain-grid" id="domain-grid">
+      {% for cat in categories %}
+        {% assign cat_items = site.data.datasets | where: "category", cat %}
+        <button type="button" class="domain-tile" data-category="{{ cat }}">
+          <div class="domain-tile-top">
+            <span class="domain-count">{{ cat_items | size }} {% if cat_items.size == 1 %}dataset{% else %}datasets{% endif %}</span>
+            <span class="domain-arrow">&rarr;</span>
+          </div>
+          <h3>{{ cat }}</h3>
+        </button>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Main Dataset Catalog -->
+  <section id="catalog" class="section-block" aria-labelledby="catalog-heading">
+    <div class="section-top">
+      <div>
+        <span class="section-kicker">REPOSITORY DIRECTORY</span>
+        <h2 id="catalog-heading">Published Datasets</h2>
+      </div>
+
+      <div class="view-switcher" role="tablist" aria-label="Catalog layout">
+        <button type="button" id="tab-cards" role="tab" aria-selected="true" aria-controls="panel-cards" class="switch-btn is-active">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Card Grid</span>
+        </button>
+        <button type="button" id="tab-table" role="tab" aria-selected="false" aria-controls="panel-table" class="switch-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+          <span>Index Table</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="filter-bar" role="search">
+      <div class="filter-field">
+        <label for="search-input">Search Datasets, Slugs, or Keywords</label>
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="search-input" placeholder="Search airports, ISO 4217, GeoJSON, tech-jobs, HTTP status, UNESCO..." autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="filter-field">
+        <label for="category-filter">Domain</label>
+        <select id="category-filter">
+          <option value="all">All Domains</option>
+          {% for cat in categories %}
+            <option value="{{ cat }}">{{ cat }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="format-filter">Export Format</label>
+        <select id="format-filter">
+          <option value="all">All Formats</option>
+          <option value="JSON">JSON</option>
+          <option value="CSV">CSV</option>
+          <option value="GeoJSON">GeoJSON</option>
+          <option value="XLSX">XLSX (Excel)</option>
+          <option value="TXT">TXT (Plain Text)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="toolbar-row">
+      <div class="toolbar-left">
+        <span id="results-count" class="results-pill">Showing {{ site.data.datasets | size }} of {{ site.data.datasets | size }} datasets</span>
+        <button type="button" id="reset-btn" class="text-action" style="display: none;">Reset filters</button>
+      </div>
+      <div class="toolbar-right">
+        <span class="results-pill">All repositories licensed under <strong>CC0-1.0</strong></span>
+      </div>
+    </div>
+
+    <!-- Panel 1: Card Grid -->
+    <div id="panel-cards" role="tabpanel" aria-labelledby="tab-cards" style="display: block;">
+      <div id="datasets-grid" class="datasets-grid">
+        {% for ds in site.data.datasets %}
+        <article
+          class="dataset-card"
+          data-slug="{{ ds.slug }}"
+          data-name="{{ ds.name | downcase }}"
+          data-category="{{ ds.category }}"
+          data-formats="{{ ds.formats | join: ',' }}"
+          data-search="{{ ds.slug }} {{ ds.name }} {{ ds.category }} {{ ds.description }} {{ ds.formats | join: ' ' }} {{ ds.records }}"
+        >
+          <div>
+            <div class="card-top-row">
+              <span class="badge badge-domain">{{ ds.category }}</span>
+              <span class="record-pill mono">{{ ds.records }}</span>
+            </div>
+
+            <div class="slug-row">
+              <code class="repo-slug">brandondatasets/{{ ds.slug }}</code>
+              {% if ds.has_interactive_site %}
+                <span class="live-badge">Interactive App</span>
+              {% endif %}
+            </div>
+
+            <h3>{{ ds.name }}</h3>
+            <p class="dataset-desc">{{ ds.description }}</p>
+          </div>
+
+          <div>
+            <div class="format-row">
+              {% for fmt in ds.formats %}
+                <span class="fmt-chip">{{ fmt }}</span>
+              {% endfor %}
+            </div>
+
+            <div class="card-actions">
+              {% if ds.has_interactive_site %}
+                <a href="{{ '/' | append: ds.slug | append: '/' | relative_url }}" class="card-link-primary">
+                  <span>Open Explorer</span>
+                  <span>&rarr;</span>
+                </a>
+              {% else %}
+                <a href="{{ ds.endpoints.json }}" class="card-link-primary" target="_blank" rel="noopener">
+                  <span>Raw JSON</span>
+                  <span>&nearr;</span>
+                </a>
+              {% endif %}
+
+              <div class="card-secondary-links">
+                <button type="button" class="copy-endpoint-btn" data-url="{{ ds.endpoints.json }}" title="Copy JSON endpoint URL">Copy URL</button>
+                <a href="{{ site.github_url }}/{{ ds.slug }}" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <div id="cards-empty" class="empty-state" style="display: none;">
+        No datasets match your current filter selection. Try clearing your search query or selecting another domain.
+      </div>
+    </div>
+
+    <!-- Panel 2: Index Table -->
+    <div id="panel-table" role="tabpanel" aria-labelledby="tab-table" style="display: none;">
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 28%;">Dataset &amp; Repository</th>
+                <th style="width: 19%;">Domain</th>
+                <th style="width: 13%;">Scale</th>
+                <th style="width: 20%;">Available Formats</th>
+                <th style="width: 20%;">Direct Access</th>
+              </tr>
+            </thead>
+            <tbody id="datasets-table-body">
+              {% for ds in site.data.datasets %}
+              <tr
+                class="dataset-row"
+                data-category="{{ ds.category }}"
+                data-formats="{{ ds.formats | join: ',' }}"
+                data-search="{{ ds.slug }} {{ ds.name }} {{ ds.category }} {{ ds.description }} {{ ds.formats | join: ' ' }} {{ ds.records }}"
+              >
+                <td>
+                  <span class="table-title">{{ ds.name }}</span>
+                  <code class="table-slug">brandondatasets/{{ ds.slug }}</code>
+                </td>
+                <td><span class="badge badge-domain">{{ ds.category }}</span></td>
+                <td class="mono" style="font-size: 0.8rem;">{{ ds.records }}</td>
+                <td>
+                  <div class="table-fmts">
+                    {% for fmt in ds.formats %}
+                      <span class="fmt-chip">{{ fmt }}</span>
+                    {% endfor %}
+                  </div>
+                </td>
+                <td>
+                  <div class="table-links">
+                    {% if ds.has_interactive_site %}
+                      <a href="{{ '/' | append: ds.slug | append: '/' | relative_url }}" class="tbl-link-strong">Explorer</a>
+                    {% endif %}
+                    <a href="{{ ds.endpoints.json }}" target="_blank" rel="noopener">JSON</a>
+                    <a href="{{ ds.endpoints.csv }}" target="_blank" rel="noopener">CSV</a>
+                    <a href="{{ site.github_url }}/{{ ds.slug }}" target="_blank" rel="noopener">Repo</a>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programmatic Integration Section -->
+  <section id="integration" class="section-block section-last" aria-labelledby="integration-heading">
+    <div class="schema-panel">
+      <div class="schema-info">
+        <span class="section-kicker">DEVELOPER WORKFLOW</span>
+        <h2 id="integration-heading">Direct Ingestion in Python, SQL &amp; Web Apps</h2>
+        <p>
+          Every repository follows a consistent directory layout (<code>data/</code>, <code>README.md</code>, <code>LICENSE</code>) with UTF-8 encoding, ISO-aligned identifiers, and deterministic column naming so you can load datasets directly over HTTPS without authentication tokens or rate limits.
+        </p>
+        <div class="endpoint-badges">
+          <a href="{{ '/about/' | relative_url }}" class="endpoint-chip">
+            <span class="chip-method">DOCS</span>
+            <span>Read Schema &amp; Quality Standards</span>
+          </a>
+          <a href="{{ site.github_url }}" class="endpoint-chip" target="_blank" rel="noopener">
+            <span class="chip-method">ORG</span>
+            <span>github.com/brandondatasets</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="code-window-bar">
+          <span class="win-dot"></span>
+          <span class="win-dot"></span>
+          <span class="win-dot"></span>
+          <span class="win-title">ingest_example.py &mdash; pandas &amp; urllib</span>
+        </div>
+        <pre class="code-body"><code>import pandas as pd
+
+# Load Tech Jobs benchmark directly from GitHub Pages
+jobs = pd.read_json("https://brandondatasets.github.io/tech-jobs/data/jobs.json")
+
+# Load Global Airports CSV directly from repository main branch
+airports = pd.read_csv(
+    "https://raw.githubusercontent.com/brandondatasets/airports/main/data/airports.csv"
+)
+
+print(jobs[["title", "track", "level"]].head(5))</code></pre>
+      </div>
+    </div>
+  </section>
+</main>
